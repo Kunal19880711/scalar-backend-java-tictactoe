@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class ColumnWinningStrategy implements WinningStrategy {
 
-    private Map<Integer, Map<Player, Integer>> columnMap;
+    private final Map<Integer, Map<Player, Integer>> columnMap;
 
     public ColumnWinningStrategy() {
         columnMap = new HashMap<>();
@@ -24,7 +24,13 @@ public class ColumnWinningStrategy implements WinningStrategy {
         countMap.putIfAbsent(move.getPlayer(), 0);
         countMap.put(move.getPlayer(), countMap.get(move.getPlayer()) + 1);
 
-        return countMap.get(move.getPlayer()) == board.getSize(); // Player has won by filling the row
-// No winner yet
+        return countMap.get(move.getPlayer()) == board.getSize();
+    }
+
+    @Override
+    public void handleUndo(Board board, Move move) {
+        int column = move.getCell().getColumn();
+        Map<Player, Integer> countMap = columnMap.get(column);
+        countMap.put(move.getPlayer(), countMap.get(move.getPlayer()) - 1);
     }
 }

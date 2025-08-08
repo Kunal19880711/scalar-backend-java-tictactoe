@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class HumanPlayer extends Player {
 
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(System.in);
 
     public HumanPlayer(String name, Symbol symbol) {
         super(name, PlayerType.HUMAN, symbol);
@@ -17,14 +17,14 @@ public class HumanPlayer extends Player {
         while (true) {
             System.out.println("Player " + getName() + ", it's your turn!");
             System.out.println("Your symbol is: " + getSymbol().getCharacter());
-            System.out.print("Enter the row: ");
+            System.out.printf("Enter the row [0-%d]: ", board.getSize() - 1);
             int row = scanner.nextInt();
-            System.out.print("Enter the column: ");
+            System.out.printf("Enter the column [0-%d]: ", board.getSize() - 1);
             int col = scanner.nextInt();
 
             Move move = new Move(new Cell(row, col), this);
 
-            // move validation
+            // validation
             if (validateMove(move, board)) {
                 return move;
             }
@@ -35,7 +35,7 @@ public class HumanPlayer extends Player {
         try {
             MoveValidation.validate(move, board);
             return true;
-        } catch (IllegalArgumentException e) {
+        } catch (RuntimeException e) {
             System.out.println("Invalid move: " + e.getMessage());
             return false;
         }

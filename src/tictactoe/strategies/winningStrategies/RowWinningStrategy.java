@@ -23,7 +23,15 @@ public class RowWinningStrategy implements WinningStrategy {
         countMap.putIfAbsent(move.getPlayer(), 0);
         countMap.put(move.getPlayer(), countMap.get(move.getPlayer()) + 1);
 
-        return countMap.get(move.getPlayer()) == board.getSize(); // Player has won by filling the row
-// No winner yet
+        return countMap.get(move.getPlayer()) == board.getSize();
     }
+
+    @Override
+    public void handleUndo(Board board, Move move) {
+        int row = move.getCell().getRow();
+        Map<Player, Integer> countMap = rowMap.get(row);
+        countMap.put(move.getPlayer(), countMap.get(move.getPlayer()) - 1);
+    }
+
+
 }
