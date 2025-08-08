@@ -7,8 +7,11 @@ import tictactoe.controllers.GameController;
 import tictactoe.models.*;
 
 import java.util.List;
+import java.util.Scanner;
 
 public class Client {
+    private static final Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
         GameController gameController = new GameController();
 
@@ -27,8 +30,11 @@ public class Client {
         while(gameController.checkGameStatus(game).equals(GameState.IN_PROGRESS)) {
             gameController.displayBoard(game);
             gameController.makeMove(game);
-//            game.setGameState(GameState.DRAW);
-//            break; // For testing purposes, we break after one move
+
+            gameController.displayBoard(game);
+            System.out.println("How many moves do you want to undo? (Enter a number, or 0 to skip):");
+            int undoCount = scanner.nextInt();
+            gameController.undo(game, undoCount);
         }
 
         if(gameController.checkGameStatus(game).equals(GameState.DRAW)) {

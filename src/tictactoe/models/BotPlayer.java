@@ -1,5 +1,8 @@
 package tictactoe.models;
 
+import tictactoe.strategies.botPlayingStrategies.BotPlayingFactory;
+import tictactoe.strategies.botPlayingStrategies.BotPlayingStrategy;
+
 public class BotPlayer extends Player {
     private BotDifficultyLevel difficultyLevel;
 
@@ -10,8 +13,11 @@ public class BotPlayer extends Player {
 
     @Override
     public Move makeMove(Board board) {
-        System.out.println("Bot " + getName() + " is not playing yet.");
-        return null; // Placeholder for bot move logic
+        System.out.println("Player " + getName() + ", it's your turn!");
+        System.out.println("Your symbol is: " + getSymbol().getCharacter());
+
+        BotPlayingStrategy botPlayingStrategy = BotPlayingFactory.getBotPlayingStrategy(difficultyLevel);
+        return botPlayingStrategy.makeMove(board, this);
     }
 
     public BotDifficultyLevel getDifficultyLevel() {

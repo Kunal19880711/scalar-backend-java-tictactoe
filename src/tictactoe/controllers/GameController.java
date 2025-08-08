@@ -32,6 +32,14 @@ public class GameController {
     public Player getWinner(Game game) {
         return game.getWinner();
     }
+
+    public void undo(Game game, int undoCount) {
+        game.undo(undoCount);
+    }
+
+    public int getMoveCount(Game game) {
+        return game.getHistory().size();
+    }
 }
 
 // 1. start a new game with given input/configuration
